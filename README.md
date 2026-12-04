@@ -20,7 +20,7 @@
  + RF433 remote control module (use 12v variant)
  + BLE-TPT module (CH9141)
  + 20x GX12-4P socket <--> JST XH-4P plug
- + 3D printed case
+ + 3D printed case (BUZZER_LAVANG_fusion.f3d)
 
 ### Button box:
  + Red Metal Push Button Switch
