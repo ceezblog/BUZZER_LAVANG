@@ -29,7 +29,7 @@
  + 3D printed case (base + light diffuser)
  + 1x terminated cable w/ GX12-4P plugs
 
-<img src="https://github.com/ceezblog/BUZZER_LAVANG/blob/main/host%20draft.jpg" width="450" alt="host" /> <img src="https://github.com/ceezblog/BUZZER_LAVANG/blob/main/button%20draft.jpg" width="450" alt="button" />
+<img src="https://github.com/ceezblog/BUZZER_LAVANG/blob/main/host%20draft.jpg" width="400" alt="host" /> <img src="https://github.com/ceezblog/BUZZER_LAVANG/blob/main/button%20draft.jpg" width="400" alt="button" />
 
 ### Wiring diagram:
 
