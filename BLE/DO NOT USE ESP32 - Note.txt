@@ -1,0 +1,25 @@
+This is the firmware for ESP32 module acting as UART to BLE passthrough
+To work with phone or Laptop
+
+Module: ESP32 pico (repurposed UB-BT002 board)
+
+pin IO32 = LED to GND
+UART0 = IO1, IO3 (default)
+
+Must use 3v3 for this board UB-BT002 while it was designed to work with 5V logic
+
+
+--------------------------------
+FINAL NOTE: 
+DO NOT USE ESP32 FOR ANYTHING. USE ANYTHING ELSE INSTEAD. SAVE YOURSELF FROM FRUSTRATION IN THE FIRST PLACE.
+
+Use CH9141 instead, which is much more reliable
+
+-------------------------------
+BLE module BLE-TPT (CH9141) configuration:
+
+- Slave mode
+- 115200 bps
+- change name to: BUZZER_XXXXXX, such as BUZZER_LAVANG
+
+Change name, baud rate using AT commands in the datasheet or just google it
