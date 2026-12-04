@@ -1,0 +1,101 @@
+Set buzzer lavang
+-----------------------
+
+Roughly estimate Set buzzer 20 buttons
+item	quantity	per unit	sub
+button	20		74		1480
+host	1		260		260
+Total
+$1740
+
+
+Package:
++ Set 5 btn - $570
++ Set 10 btn - $1000
++ Set 20 btn - 1740
+
+
+-----------------------
+NOTE:
+
+- 52 io pins available - STM32G070 dev board
+- 20 buttons -> 40 pins + 4 pins for controlling Relay
+- 2 pin for: Reset/Clear (put in normal mode), demo mode
+- 2 pin for LED - disable / demo
+- 1 pin for Bell / Music module
+- 2 pin for BLE module (ESP32 mini)
+---- pins required: 51
+- 1 free pin left
+
+-----------------------
+stm32g070rbt6 board, NEED TO FORCE RESET to program first time
+- Key bt = PC0, onboard LED = PC8 (PC8 --> 4k7R --> LED --> 3V3)
+- UART3: PD8-TX & PD9-RX, exposed to side headers
+- Internal pull-up resistor 40k (min 20k, max 55k)
+- 32k + 8Mhz crystal
+
+-----------------------
+Power managerment:
+- 12V to 4x expander for LEDs and relay
+- Buck to 5v --> AMS1117-3.3 --> CH9141 + STM32G070
+- 12V power distribution bar + 2nd order CLC filter
+- Each Light segment takes 60ma => 20 button = 1.2A
+- About 3A total max load --> use 12V 4A at least
+- Add 2x 2nd-order filters (C-L-C-L-C) for 12V rail, reduce ripple and noise from ~400mVpp down to 20mVpp
+
+-----------------------
+Connectors GX12 pinout:
+---------------
+       u             1 : L+
+  4 o     o 1        4 : L- 
+                     3 : B+ (or B-) 
+  3 o     o 2        2 : B- (or B+)
+---------------
+
+-----------------------
+Math for cable:
+- Standard table : 6ft or 1m82 long (height 736mm) --> 2 person per table
+- 10 each side (left or right) = 5-table long = 9m5, each step 1m9
+- Add height of table +0.8m
+- Add depth from edge to edge +0.8m
+- Add slack +0.2m
+   = 0.8 + 0.8 + 0.2 + n*1.9      (n=1..5)
+   = 1.8 + n*1.9      (n=1..5)
+   = 1.8 + (9.5, 7.6, 5.7, 3.8, 1.9)
+   = 11.3, 9.4, 7.5, 5.6, 3.6
+   = 37.4m
+
+-----------------------
+GPIO CONFIG (52 pins) - FW for use with STM32CUBEIDE
+
+UART3 - D8 D9 - do not use, break out to dedicated header
+BELL - A11 (Active High) / A10 - unused
+BTN RESET- C7 A9
+BTN DEMO - C6 A8
+
+EXP_A - A15 C9 D1 D3 D5 B3 B5 B7 B9 C11 C13
+  BTN - A15 C9 D1 D3 D5
+  LED - B3 B5 B7 B9 C11
+  LED_PWR - C13
+
+EXP_B - A12 C8 D0 D2 D4 D6 B4 B6 B8 C10 C12
+  BTN - A12 C8 D0 D2 D4
+  LED - D6 B4 B6 B8 C10
+  LED_PWR - C12
+
+EXP_C - B14 B12 B10 B1 C5 A7 A5 A3 A1 C3 C1
+  BTN - B14 B12 B10 B1 C5
+  LED - A7 A5 A3 A1 C3
+  LED_PWR - C1
+
+EXP_D - B15 B13 B11 B2 B0 C4 A6 A4 A2 A0 C2
+  BTN - B15 B13 B11 B2 B0
+  LED - C4 A6 A4 A2 A0
+  LED_PWR - C2
+
+-----------------------
+PC app:
+-Visual studio 2022 winform project (C# .net)
+-Use UUIDs of BLE module CH9141
+-Need Bluetooth to work with
+
