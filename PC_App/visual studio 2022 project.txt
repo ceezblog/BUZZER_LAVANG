@@ -1,0 +1,11 @@
+PC app for buzzer using BLE
+
+- Only scan for name contains 'BUZZER'
+- Configurated for UUIDs of CH9141 module (BLE-TPT)
+- BLE msg:
+  + L00 delay setting in sec
+  + P00 current player in lock
+  + V00 previous player in lock
+  + +CL reset down
+  + -CL reset up
+  + M00 enter demo 1--3
